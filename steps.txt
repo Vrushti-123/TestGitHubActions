@@ -1,0 +1,15 @@
+1) Created folder (normal initial folder)
+2) Created github repo
+3) git init in our folder and connected with our github repo.
+
+4) created venv and activated it.
+    Installed requirements.txt
+
+5) Created our src/math_operations.py to create our functions
+6) Created tests/test_operations.py to write our test cases.
+
+7) Pushed it all to git, after that:
+    - create .github/workflows/unittest.yaml file
+    - write required code inside for correct required github actions for testing/building
+
+8) go to github --> Actions --> 
