@@ -1,0 +1,47 @@
+# This workflow will install Python dependencies, run tests and lint with a single version of Python
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+
+name: Python CI
+
+# Trigger the workflow on any push to the main branch or pull request.
+# some exampes of events that trigger are: push, pull, merge, delete etc.
+on:
+  push: # this "push" is an event
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs: # specific things that need to be done automatically.
+  test:
+    runs-on: ubuntu-latest
+    # github provides containers, where they run this entire application and can test it.
+    # we can also get windows or macOS containers.
+
+    steps:
+      # Step 1: Check out the code from the repository
+      - name: Check out code
+        uses: actions/checkout@v2 # this is a pre-built action. v2 means version2.
+        # this simply checks out/reads the code from the repo so that 
+        # it can be moved towards the container and can be tested over there. 
+
+      # Step 2: Set up Python environment
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.10' # specifies the python version
+        #   use the same version as our venv
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Step 4: Run tests
+      - name: Run tests
+        run: pytest
+        # this looks for the "tests" folder, wherever it is,
+        #  it goes ahead and executes all the test cases.
